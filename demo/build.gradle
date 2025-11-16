@@ -1,0 +1,44 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.7'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.nova.pro'
+version = '0.0.1-SNAPSHOT'
+description = 'Demo project for Spring Boot using aws nova pro'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+//    implementation 'software.amazon.awssdk:bedrock'
+    // https://mvnrepository.com/artifact/software.amazon.awssdk/bedrock
+    implementation("software.amazon.awssdk:bedrock:2.24.8")
+    implementation("software.amazon.awssdk:bedrock:2.24.8")
+    implementation("software.amazon.awssdk:bedrockruntime:2.35.5")
+
+    implementation enforcedPlatform('software.amazon.awssdk:bom:2.38.5') // Use the latest version from Maven Central
+
+    // Add the STS module dependency (version is managed by the BOM)
+    implementation 'software.amazon.awssdk:sts'
+
+    compileOnly 'org.projectlombok:lombok:1.18.42'
+    annotationProcessor 'org.projectlombok:lombok:1.18.42'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
